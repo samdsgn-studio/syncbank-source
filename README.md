@@ -1,6 +1,6 @@
 # SyncBank
 
-Automatically sync your bank transactions to [Actual Budget](https://actualbudget.org/) using [Enable Banking](https://enablebanking.com/).
+Automatically sync your bank transactions using [Enable Banking](https://enablebanking.com/).
 
 Official onboarding guide: https://syncbank.app/onboarding-guide
 
@@ -457,10 +457,7 @@ Enable Banking acts as a PSD2-compliant connector between your bank and this scr
 
 Any bank supported by Enable Banking should work. Full list here: https://enablebanking.com/open-banking-apis
 
-Tested with:
-- Revolut (PT, GB)
-
-If you test with another bank, please open a PR to add it to this list.
+UK and US support is in progress. Join the notify list → https://tally.so/r/VLv4Dl
 
 ---
 
