@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncBank — License</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fdfdfd;
+      --border: #e5e5e5;
+      --text: #171717;
+      --text-secondary: #525252;
+      --text-muted: #a3a3a3;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --error: #e57373;
+      --error-soft: #fefafa;
+      --success: #22c55e;
+      --success-soft: #f0fdf4;
+      --btn-primary-bg: #171717;
+      --btn-primary-text: #ffffff;
+      --btn-primary-hover: #2e2e2e;
+      --input-bg: #f8f8f7;
+      --shadow-lg: 0 4px 16px rgba(0,0,0,0.07);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #111111;
+        --surface: #1a1a1a;
+        --border: #2e2e2e;
+        --text: #f5f5f5;
+        --text-secondary: #a3a3a3;
+        --text-muted: #636363;
+        --accent: #4ade80;
+        --accent-hover: #22c55e;
+        --error: #fca5a5;
+        --error-soft: #1f1010;
+        --success: #4ade80;
+        --success-soft: #0a1f0f;
+        --btn-primary-bg: #ffffff;
+        --btn-primary-text: #111111;
+        --btn-primary-hover: #e5e5e5;
+        --input-bg: #222222;
+        --shadow-lg: 0 4px 16px rgba(0,0,0,0.4);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-lg);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg { color: white; }
+    .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus, input[type="email"]:focus {
+      border-color: var(--accent);
+    }
+    input[type="text"].mono {
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s;
+      margin-top: 12px;
+    }
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+    .btn-primary:hover { background: var(--btn-primary-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .btn-ghost:hover { background: var(--input-bg); }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider span {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .alert {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .alert-error {
+      background: var(--error-soft);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+    .field { margin-bottom: 16px; }
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .purchase-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .purchase-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .purchase-link a:hover { text-decoration: underline; }
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #trial-section { display: block; }
+    #success-message { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="logo-text">SyncBank</span>
+    </div>
+
+    <h1>Activate your license</h1>
+    <p class="subtitle">Enter your license key to get started. Don't have one? Start a free 10-day trial.</p>
+
+    <div id="alert-box" style="display:none;"></div>
+
+    <!-- License key form -->
+    <div class="field">
+      <label for="license-key">License Key</label>
+      <input type="text" id="license-key" class="mono" placeholder="SB-XXXX-XXXX-XXXX-XXXX or TRIAL-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+    </div>
+    <button class="btn btn-primary" id="activate-btn" onclick="activateLicence()">Activate</button>
+
+    <div class="divider"><span>or start a free trial</span></div>
+
+    <!-- Trial section -->
+    <div id="trial-section">
+      <div class="field">
+        <label for="trial-email">Your email</label>
+        <input type="email" id="trial-email" placeholder="you@example.com">
+        <p class="hint">We'll send your trial key to this address.</p>
+      </div>
+      <button class="btn btn-ghost" id="trial-btn" onclick="requestTrial()">Get 10-day free trial</button>
+    </div>
+
+    <!-- Success after trial request -->
+    <div id="success-message">
+      <div class="alert alert-success">
+        ✓ Trial key sent! Check your inbox and paste it above.
+      </div>
+    </div>
+
+    <div class="purchase-link">
+      <a href="https://syncbank.app" target="_blank">Buy a license →</a>
+    </div>
+  </div>
+
+  <script>
+    function showAlert(msg, type) {
+      const box = document.getElementById('alert-box');
+      box.style.display = 'block';
+      box.className = `alert alert-${type}`;
+      box.textContent = msg;
+    }
+
+    function hideAlert() {
+      document.getElementById('alert-box').style.display = 'none';
+    }
+
+    function setLoading(btnId, loading, label) {
+      const btn = document.getElementById(btnId);
+      btn.disabled = loading;
+      btn.innerHTML = loading ? `<span class="spinner"></span>${label}` : label;
+    }
+
+    async function activateLicence() {
+      const key = document.getElementById('license-key').value.trim();
+      if (!key) { showAlert('Please enter a license key.', 'error'); return; }
+      hideAlert();
+      setLoading('activate-btn', true, 'Activating…');
+      try {
+        const resp = await fetch('/api/licence/activate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ license_key: key }),
+        });
+        const data = await resp.json();
+        if (data.valid) {
+          window.location.href = '/';
+        } else {
+          showAlert(data.error || 'Invalid license key.', 'error');
+        }
+      } catch (e) {
+        showAlert('Network error. Please try again.', 'error');
+      } finally {
+        setLoading('activate-btn', false, 'Activate');
+      }
+    }
+
+    async function requestTrial() {
+      const email = document.getElementById('trial-email').value.trim();
+      if (!email) { showAlert('Please enter your email address.', 'error'); return; }
+      hideAlert();
+      setLoading('trial-btn', true, 'Sending…');
+      try {
+        const resp = await fetch('/api/licence/trial-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await resp.json();
+        if (data.success) {
+          document.getElementById('trial-section').style.display = 'none';
+          document.getElementById('success-message').style.display = 'block';
+        } else {
+          showAlert(data.error || 'Failed to send trial key.', 'error');
+        }
+      } catch (e) {
+        showAlert('Network error. Please try again.', 'error');
+      } finally {
+        setLoading('trial-btn', false, 'Get 10-day free trial');
+      }
+    }
+
+    // Allow Enter key to submit
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const focused = document.activeElement;
+        if (focused && focused.id === 'trial-email') requestTrial();
+        else activateLicence();
+      }
+    });
+  </script>
+</body>
+</html>

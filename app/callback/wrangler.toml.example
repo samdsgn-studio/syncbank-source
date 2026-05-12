@@ -1,0 +1,12 @@
+name = "syncbank-callback"
+main = "worker.js"
+compatibility_date = "2026-03-24"
+
+# Set your domain + route.
+# For syncbank.app:
+# routes = [{ pattern = "syncbank.app/callback", zone_name = "syncbank.app" }]
+routes = [{ pattern = "example.com/callback", zone_name = "example.com" }]
+
+[vars]
+# Optional fallback if state payload does not include return_url.
+DEFAULT_RETURN_URL = "http://localhost:3030/oauth/bank/callback"

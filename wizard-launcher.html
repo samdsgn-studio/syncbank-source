@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SyncBank Launcher</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --text: #e8ecf3;
+      --muted: #95a0b3;
+      --accent: #f97316;
+      --border: #273142;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(1200px 700px at 20% 10%, #1f2430 0%, var(--bg) 55%);
+      color: var(--text);
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .card {
+      width: min(560px, 92vw);
+      background: color-mix(in srgb, var(--panel) 92%, black);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    .title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 14px;
+      font-size: 14px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55);
+      animation: pulse 1.2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    .status {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 14px;
+      min-height: 20px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: #1c2330;
+      font-size: 13px;
+    }
+    .btn.primary {
+      border-color: color-mix(in srgb, var(--accent) 65%, white);
+      background: color-mix(in srgb, var(--accent) 25%, #1c2330);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">Starting SyncBank Wizard</h1>
+    <p class="sub">The setup container is launching. This page will open the wizard automatically when it is ready.</p>
+    <div class="row">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="targetLabel">Waiting for http://127.0.0.1:3030</span>
+    </div>
+    <p id="status" class="status">Checking local wizard status...</p>
+    <div class="actions">
+      <a id="openBtn" class="btn primary" href="http://127.0.0.1:3030">Open wizard now</a>
+      <button id="retryBtn" class="btn" type="button">Retry check</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || "");
+      var port = params.get("port") || "3030";
+      var host = params.get("host") || "127.0.0.1";
+      var target = "http://" + host + ":" + port;
+      var statusEl = document.getElementById("status");
+      var targetLabel = document.getElementById("targetLabel");
+      var openBtn = document.getElementById("openBtn");
+      var retryBtn = document.getElementById("retryBtn");
+      var tries = 0;
+      var maxFastRetries = 120;
+
+      targetLabel.textContent = "Waiting for " + target;
+      openBtn.href = target;
+
+      function setStatus(msg) {
+        statusEl.textContent = msg;
+      }
+
+      function scheduleNext(delayMs) {
+        window.setTimeout(checkReady, delayMs);
+      }
+
+      function checkReady() {
+        tries += 1;
+        fetch(target + "/api/status?ts=" + Date.now(), { mode: "no-cors", cache: "no-store" })
+          .then(function () {
+            setStatus("Wizard is ready. Redirecting...");
+            window.location.replace(target);
+          })
+          .catch(function () {
+            if (tries <= maxFastRetries) {
+              setStatus("Starting services... attempt " + tries + "/" + maxFastRetries);
+              scheduleNext(1000);
+              return;
+            }
+            setStatus("Still waiting. Docker may still be building. You can click Open wizard now.");
+            scheduleNext(3000);
+          });
+      }
+
+      retryBtn.addEventListener("click", function () {
+        tries = 0;
+        setStatus("Retry requested. Checking...");
+        checkReady();
+      });
+
+      checkReady();
+    })();
+  </script>
+</body>
+</html>

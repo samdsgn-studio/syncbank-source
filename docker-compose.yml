@@ -1,0 +1,31 @@
+name: sync-bank
+
+services:
+  syncbank-wizard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: syncbank-wizard:local
+    container_name: ${WIZARD_CONTAINER_NAME:-SyncBank-wizard}
+    restart: unless-stopped
+    working_dir: /workspace
+    environment:
+      - EB_PUBLIC_REDIRECT_URL=${EB_PUBLIC_REDIRECT_URL:-https://syncbank.app/callback}
+      - SYNCBANK_CONFIG_DIR=/syncbank-config
+      - SYNCBANK_CONFIG_DIR_HOST=${SYNCBANK_CONFIG_DIR_HOST:-./}
+      - SYNCBANK_APP_HOST_PATH=${SYNCBANK_APP_HOST_PATH:-./app}
+      - TZ=${SYNCBANK_TIMEZONE:-UTC}
+    command: >
+      sh -lc "python -u app/setup_wizard.py --host 0.0.0.0 --port ${WIZARD_PORT:-3030} --no-browser"
+    volumes:
+      - .:/workspace
+      - "${SYNCBANK_CONFIG_DIR_HOST:-./}:/syncbank-config"
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "${WIZARD_PORT:-3030}:${WIZARD_PORT:-3030}"
+    networks:
+      - sync-bank
+
+networks:
+  sync-bank:
+    name: sync-bank
